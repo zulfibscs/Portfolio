@@ -1,1 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zulfiqar Ali - WordPress Developer</title>
+    
+    <!-- Modern Premium Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Updated Typography & Smoothing */
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .font-marker { font-family: 'Poppins', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; }
+        .font-hand { font-family: 'Inter', sans-serif; font-weight: 500; }
+
+        /* Background Textures */
+        .bg-grid-paper {
+            background-color: #eef1f6;
+            background-image: 
+                linear-gradient(#c2cedb 1px, transparent 1px),
+                linear-gradient(90deg, #c2cedb 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center top;
+        }
+
+        .bg-white-grid {
+            background-color: #ffffff;
+            background-image: 
+                linear-gradient(#e2e8f0 1px, transparent 1px),
+                linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+            background-size: 25px 25px;
+        }
+        
+        .bg-dots {
+            background-image: radial-gradient(#cbd5e1 2px, transparent 2px);
+            background-size: 20px 20px;
+        }
+
+        /* Enhanced Scrapbook Elements */
+        .drop-shadow-scrapbook { filter: drop-shadow(0px 8px 12px rgba(0,0,0,0.08)); }
+        .sticker-shadow { filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.12)); }
+        
+        /* Realistic Tape Effect */
+        .scrap-tape {
+            position: absolute;
+            height: 28px;
+            width: 100px;
+            background-color: rgba(235, 212, 161, 0.85);
+            border-left: 1px solid rgba(194, 163, 91, 0.3);
+            border-right: 1px solid rgba(194, 163, 91, 0.3);
+            backdrop-filter: blur(4px);
+            mix-blend-mode: multiply;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            z-index: 20;
+        }
+
+        /* Torn Edges */
+        .torn-bottom { clip-path: polygon(0 0, 100% 0, 100% 96%, 98% 99%, 95% 95%, 92% 100%, 88% 96%, 85% 99%, 80% 95%, 75% 100%, 70% 96%, 65% 99%, 60% 95%, 55% 98%, 50% 96%, 45% 100%, 40% 96%, 35% 99%, 30% 95%, 25% 100%, 20% 96%, 15% 99%, 10% 95%, 5% 98%, 0 96%); }
+        .torn-top { clip-path: polygon(0 4%, 5% 1%, 10% 5%, 15% 1%, 20% 4%, 25% 0, 30% 5%, 35% 1%, 40% 4%, 45% 0, 50% 5%, 55% 1%, 60% 5%, 65% 1%, 70% 4%, 75% 0, 80% 5%, 85% 1%, 90% 5%, 95% 1%, 100% 4%, 100% 100%, 0 100%); }
+        .torn-edge-rough { clip-path: polygon(0 0, 100% 0, 100% 100%, 98% 97%, 95% 100%, 91% 96%, 87% 100%, 82% 95%, 78% 99%, 74% 96%, 70% 100%, 65% 95%, 61% 99%, 57% 95%, 52% 100%, 48% 96%, 43% 99%, 39% 95%, 35% 100%, 30% 96%, 26% 99%, 22% 95%, 17% 100%, 13% 96%, 9% 99%, 4% 95%, 0 100%); }
+        
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { height: 8px; width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; border-radius: 4px; border: 1px solid #e2e8f0;}
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        /* Smooth Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Modern Button Clicks */
+        .btn-animate {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-animate:hover {
+            transform: scale(1.02);
+            filter: brightness(1.05);
+        }
+        .btn-animate:active {
+            transform: scale(0.97) !important;
+        }
+
+        /* Input Form Focus Enhancement */
+        .form-input-styled {
+            transition: all 0.3s ease;
+            border-bottom-width: 2px;
+            border-color: #cbd5e1;
+        }
+        .form-input-styled:focus {
+            background-color: rgba(255, 255, 255, 0.6);
+            border-color: #2563eb;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            padding-left: 12px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#e8ebf1] text-slate-800 overflow-x-hidden relative selection:bg-blue-200 pb-16">
+
+    <!-- Main Container -->
+    <div class="bg-grid-paper min-h-screen relative max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-16 pb-32 overflow-hidden">
+        
+        <!-- Decorative Top Elements -->
+        <div class="absolute top-10 right-[10%] text-blue-400 rotate-12 drop-shadow-sm hidden md:block fade-up">
+           <i data-lucide="paperclip" class="w-10 h-10" stroke-width="2"></i>
+        </div>
+        <div class="absolute top-24 right-[5%] text-red-400 -rotate-12 drop-shadow-sm hidden md:block fade-up" style="transition-delay: 0.1s;">
+           <i data-lucide="paperclip" class="w-10 h-10" stroke-width="2"></i>
+        </div>
+
+        <!-- --- SECTION 1: HERO & ABOUT --- -->
+        <div class="relative z-10 flex flex-col lg:flex-row gap-12 mb-20 mt-8 fade-up">
+          
+          <div class="lg:w-7/12 relative">
+            <!-- Trust Badge -->
+            <div class="inline-flex items-center gap-2 bg-yellow-300 px-4 py-2 rotate-[-1deg] font-marker text-[13px] tracking-wide sticker-shadow mb-8 border-2 border-yellow-400 text-slate-900 rounded-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-green-700"></i>
+              ELEMENTOR PRO EXPERT • FAST WEBSITES • UK CLIENTELE
+            </div>
+
+            <!-- Hero Title -->
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+              <h1 class="font-marker text-3xl md:text-5xl tracking-wide text-slate-900">I AM</h1>
+              <div class="flex items-center ml-1 flex-wrap">
+                <!-- Magazine Ransom Letters -->
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#1f5799] rotate-[-3deg] text-white font-marker rounded-sm">Z</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#f0a92e] rotate-[2deg] text-slate-900 font-marker rounded-sm">U</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#d94838] rotate-[-2deg] text-white font-marker rounded-sm">L</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#e7cd3d] rotate-[4deg] text-slate-900 font-marker rounded-sm">F</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#992665] rotate-[-2deg] text-white font-marker rounded-sm">I</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-white rotate-[3deg] text-slate-900 font-marker border border-slate-200 rounded-sm">Q</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#e4ded5] rotate-[-1deg] text-slate-900 font-marker rounded-sm">A</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#c42828] rotate-[2deg] text-white font-marker rounded-sm">R</span>
+              </div>
+            </div>
+
+            <h2 class="font-marker text-lg md:text-xl text-blue-900 mb-6 bg-white/90 inline-block px-4 py-2.5 rotate-[1deg] border border-blue-100 sticker-shadow leading-snug rounded-sm">
+              Building Fast, Professional WordPress Websites<br class="hidden md:block"/> for Growing Businesses
+            </h2>
+
+            <div class="font-hand text-[17px] text-slate-700 leading-relaxed max-w-xl mb-10 space-y-4">
+              <p>
+                WordPress Developer based in Islamabad, working with a UK-based company to deliver responsive, SEO-friendly, and high-performance websites using Elementor Pro.
+              </p>
+              <p>
+                With over <span class="font-bold text-slate-900">2 years of practical experience</span>, my goal is simple: to build websites that help businesses present themselves professionally and grow online.
+              </p>
+            </div>
+
+            <!-- Hero CTA Buttons -->
+            <div class="flex flex-wrap gap-4 mb-12">
+              <a href="#work" class="btn-animate bg-blue-600 hover:bg-blue-700 text-white font-marker text-[14px] px-7 py-3.5 rotate-[-1deg] sticker-shadow border border-blue-800 flex items-center gap-2 rounded-sm">
+                VIEW MY WORK <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#contact" class="btn-animate bg-white hover:bg-slate-50 text-slate-900 font-marker text-[14px] px-7 py-3.5 rotate-[1deg] sticker-shadow border border-slate-300 flex items-center gap-2 rounded-sm">
+                CONTACT ME <i data-lucide="message-square" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <!-- Contact Sticky Note -->
+            <div class="relative mb-8 drop-shadow-scrapbook rotate-[-1deg] max-w-sm transition-transform duration-500 hover:rotate-0">
+              <div class="bg-[#fcf3d9] p-6 pb-8 torn-bottom border border-[#e8ddb7]">
+                <div class="scrap-tape -top-3 left-1/2 -translate-x-1/2 rotate-[-2deg]"></div>
+                <h2 class="font-marker text-xl mb-5 flex items-center gap-2 text-amber-900 border-b border-amber-200/50 pb-2">
+                  <i data-lucide="contact-2" class="w-5 h-5 text-amber-700" stroke-width="2.5"></i> QUICK INFO 
+                </h2>
+                <ul class="font-hand text-[15px] space-y-3.5 text-slate-800">
+                  <li class="flex items-center gap-3">
+                    <div class="bg-blue-100 p-1.5 rounded-full"><i data-lucide="mail" class="w-4 h-4 text-blue-600"></i></div>
+                    <a href="mailto:zulfiqarali99.dev@gmail.com" class="hover:text-blue-700 transition-colors">zulfiqarali99.dev@gmail.com</a>
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <div class="bg-green-100 p-1.5 rounded-full"><i data-lucide="phone" class="w-4 h-4 text-green-600"></i></div>
+                    <a href="https://wa.me/923483535923" target="_blank" class="hover:text-green-700 transition-colors">+92-3483535923</a>
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <div class="bg-red-100 p-1.5 rounded-full"><i data-lucide="map-pin" class="w-4 h-4 text-red-500"></i></div>
+                    <span>Islamabad, Pakistan</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image Profile -->
+          <div class="lg:w-5/12 relative mt-10 lg:mt-0 flex justify-center lg:justify-end items-start">
+            <div class="relative z-20 drop-shadow-scrapbook rotate-[3deg] w-72 sm:w-[340px] mb-16 transition-transform duration-500 hover:rotate-[1deg]">
+              <div class="bg-white p-4 pb-16 border border-slate-200 rounded-sm">
+                <div class="w-full aspect-[4/5] bg-slate-200 overflow-hidden relative rounded-sm">
+                  <img 
+                    src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?q=80&w=800&auto=format&fit=crop" 
+                    alt="Workspace" 
+                    class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  />
+                  <div class="absolute inset-0 bg-blue-900/10 mix-blend-overlay"></div>
+                </div>
+                <div class="absolute bottom-5 right-5 text-slate-700 rotate-[-3deg] font-marker text-[15px] opacity-80 flex items-center gap-2">
+                  Building the web <i data-lucide="rocket" class="w-4 h-4"></i>
+                </div>
+              </div>
+              
+              <!-- Name Tag Overlay -->
+              <div class="absolute -bottom-6 -left-6 rotate-[-5deg] sticker-shadow bg-white rounded border border-slate-200 w-48 overflow-hidden text-center z-30">
+                <div class="bg-red-600 text-white font-marker text-[15px] py-1.5 tracking-wider border-b-2 border-red-700">
+                  HELLO <br/><span class="text-[9px] uppercase font-sans font-semibold tracking-normal block -mt-1 opacity-90">I AM A</span>
+                </div>
+                <div class="py-2.5 font-marker text-[14px] leading-tight text-slate-900">
+                  WORDPRESS<br/>DEVELOPER
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- --- SECTION 2: SERVICES & SKILLS --- -->
+        <div class="relative z-10 flex flex-col lg:flex-row gap-10 mb-24 fade-up">
+          <!-- Services Card -->
+          <div class="lg:w-1/3 relative drop-shadow-scrapbook rotate-[1deg] transition-transform duration-500 hover:rotate-0">
+            <div class="bg-[#f0f7ea] p-8 pb-10 torn-bottom border border-[#d2e5c8] h-full">
+              <div class="scrap-tape -top-3 right-8 rotate-[4deg] !bg-[#c7dec1] !border-[#a8c2a1]"></div>
+              <h2 class="font-marker text-2xl mb-8 flex items-center gap-3 text-green-900 border-b border-green-200/60 pb-3">
+                <i data-lucide="terminal-square" class="w-6 h-6"></i> WHAT I DO 
+              </h2>
+              
+              <div class="space-y-7 font-hand">
+                <div class="group">
+                  <h3 class="text-[16px] font-bold text-slate-900 flex items-center gap-2.5 mb-1.5 transition-colors group-hover:text-blue-700">
+                    <div class="bg-blue-100 p-1.5 rounded text-blue-600"><i data-lucide="monitor" class="w-4 h-4"></i></div>
+                    WP Development
+                  </h3>
+                  <p class="text-[14px] text-slate-600 leading-relaxed pl-10">Custom websites built using Elementor Pro tailored to business goals.</p>
+                </div>
+                <div class="group">
+                  <h3 class="text-[16px] font-bold text-slate-900 flex items-center gap-2.5 mb-1.5 transition-colors group-hover:text-yellow-600">
+                    <div class="bg-yellow-100 p-1.5 rounded text-yellow-600"><i data-lucide="zap" class="w-4 h-4"></i></div>
+                    Speed Optimization
+                  </h3>
+                  <p class="text-[14px] text-slate-600 leading-relaxed pl-10">Enhancing Core Web Vitals, loading speed, and overall site performance.</p>
+                </div>
+                <div class="group">
+                  <h3 class="text-[16px] font-bold text-slate-900 flex items-center gap-2.5 mb-1.5 transition-colors group-hover:text-purple-600">
+                    <div class="bg-purple-100 p-1.5 rounded text-purple-600"><i data-lucide="smartphone" class="w-4 h-4"></i></div>
+                    SEO & Responsive
+                  </h3>
+                  <p class="text-[14px] text-slate-600 leading-relaxed pl-10">Fully responsive layouts across devices with solid on-page SEO structure.</p>
+                </div>
+                <div class="group">
+                  <h3 class="text-[16px] font-bold text-slate-900 flex items-center gap-2.5 mb-1.5 transition-colors group-hover:text-green-700">
+                    <div class="bg-green-100 p-1.5 rounded text-green-600"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+                    Maintenance
+                  </h3>
+                  <p class="text-[14px] text-slate-600 leading-relaxed pl-10">Regular plugin updates, automated backups, and basic security management.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills Grid -->
+          <div class="lg:w-2/3 relative bg-white-grid p-8 md:p-10 torn-top drop-shadow-scrapbook rotate-[-1deg] transition-transform duration-500 hover:rotate-0">
+            <div class="scrap-tape -top-3 left-12 rotate-[-3deg]"></div>
+            <h2 class="font-marker text-2xl mb-8 text-slate-900 border-b border-slate-200 pb-3 flex items-center gap-3">
+               <i data-lucide="cpu" class="w-6 h-6 text-slate-700"></i> TECHNICAL SKILLS
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-x-12 gap-y-8 font-hand">
+              <div class="space-y-7">
+                <div>
+                  <h3 class="font-marker text-[14px] text-blue-700 mb-1.5 tracking-wider">CMS & Builders</h3>
+                  <p class="text-[15px] text-slate-700 font-medium">WordPress, Elementor Pro, WPBakery</p>
+                </div>
+                <div>
+                  <h3 class="font-marker text-[14px] text-red-600 mb-1.5 tracking-wider">Frontend</h3>
+                  <p class="text-[15px] text-slate-700 font-medium">HTML5, CSS3, PHP Fundamentals</p>
+                </div>
+                <div>
+                  <h3 class="font-marker text-[14px] text-green-700 mb-1.5 tracking-wider">SEO & Performance</h3>
+                  <p class="text-[15px] text-slate-700 font-medium">Yoast SEO, Image Opt, Caching Plugins</p>
+                </div>
+                <div>
+                  <h3 class="font-marker text-[14px] text-orange-600 mb-1.5 tracking-wider">Tools & Hosting</h3>
+                  <p class="text-[15px] text-slate-700 font-medium">WooCommerce, CF7, cPanel, Migrations</p>
+                </div>
+              </div>
+
+              <!-- Inline SVGs Grid -->
+              <div class="bg-slate-50/80 border border-slate-200 p-6 rounded-lg flex flex-wrap gap-4 items-center justify-center content-start shadow-inner">
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform rotate-2 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="WordPress">
+                  <svg viewBox="0 0 24 24" fill="#21759b" xmlns="http://www.w3.org/2000/svg"><path d="M12.158 12.786l-2.698 7.84c.806.236 1.657.365 2.54.365 1.047 0 2.05-.18 2.986-.51-.024-.037-.046-.078-.065-.123l-2.762-7.57zM3.008 12c0 3.56 2.07 6.634 5.068 8.092L3.788 8.34c-.496 1.136-.78 2.4-.78 3.66zm9.932-5.463c-1.282 0-2.02.664-2.02 1.584 0 1.023.856 1.306 1.767 1.688.828.337 1.488.644 1.488 1.34 0 .848-.84 1.423-1.92 1.423-.847 0-1.614-.24-2.228-.68l-.48 1.403c.732.415 1.705.703 2.775.703 1.572 0 2.417-.745 2.417-1.745 0-1.004-.805-1.353-1.782-1.72-.733-.284-1.422-.55-1.422-1.2 0-.623.633-1.042 1.503-1.042.667 0 1.25.184 1.782.463l.478-1.402c-.59-.32-1.44-.51-2.358-.51zM12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 23.016c-6.075 0-11.016-4.94-11.016-11.016S5.925.984 12 .984 23.016 5.925 23.016 12 18.075 23.016 12 23.016zM20.25 12c0-1.713-.483-3.313-1.328-4.664l-4.503 12.016c2.818-1.597 4.708-4.57 4.708-7.925z"/></svg>
+                </div>
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform -rotate-3 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="Elementor">
+                  <svg viewBox="0 0 24 24" fill="#92003B" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm-1.894 17.306H7.172V6.694h2.934v10.612zm6.722 0h-5.06v-2.316h5.06v2.316zm0-4.148h-5.06V10.84h5.06v2.318zm0-4.146h-5.06V6.694h5.06v2.318z"/></svg>
+                </div>
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform rotate-3 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="HTML5">
+                  <svg viewBox="0 0 24 24" fill="#E34F26" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718h10.059l.258-2.906H5.063l.8 9.36h9.178l-.341 3.733-3.418.924-3.415-.924-.22-2.47H4.757l.385 4.965 5.83 1.625 5.823-1.625.688-7.96H8.531z"/></svg>
+                </div>
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform -rotate-2 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="CSS3">
+                  <svg viewBox="0 0 24 24" fill="#1572B6" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.125H4.805l.235 2.625h11.581l-.22 2.625H5.275l.23 2.625h10.665l-.47 5.25-4.225 1.185-4.225-1.185-.235-2.625H4.075l.35 4.88 7.05 1.95 7.05-1.95 1.055-12.755z"/></svg>
+                </div>
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform rotate-2 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="PHP">
+                  <svg viewBox="0 0 24 24" fill="#777BB4" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C5.37 2 0 7.37 0 14c0 3.82 1.76 7.21 4.54 9.47L6.82 16H3.34l1.37-6.52H8.3L7 16h3.48l1.37-6.52h3.58c1.6 0 2.68.78 2.68 2.18 0 1.25-.8 2.06-2.02 2.14l-1.52.06v1.94l2.84-.08c2.18-.08 3.55-1.56 3.55-3.8 0-2.32-1.74-3.66-4.48-3.66h-5.46l.32-1.54h5.26c2.4 0 4.14.92 4.14 2.86 0 .58-.16 1.14-.42 1.62A11.996 11.996 0 0 0 24 14c0-6.63-5.37-12-12-12zm7.4 14h-3.48l-1.37 6.52h-2.12L13.8 16h-3.48l-1.68 8H12c6.63 0 12-5.37 12-12 0-.66-.06-1.31-.16-1.94-.38 2.04-1.74 3.48-4.44 3.48z"/></svg>
+                </div>
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform -rotate-4 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="WooCommerce">
+                  <svg viewBox="0 0 24 24" fill="#96588a" xmlns="http://www.w3.org/2000/svg"><path d="M16.942 9.07c-1.127 0-1.72.632-1.72 1.666 0 .977.53 1.582 1.52 1.582.784 0 1.488-.344 1.776-1.137.075-.208.125-.436.125-.666 0-1.04-.69-1.445-1.7-1.445zm-4.708 0c-1.126 0-1.718.632-1.718 1.666 0 .977.53 1.582 1.52 1.582.784 0 1.488-.344 1.775-1.137.076-.208.126-.436.126-.666 0-1.04-.69-1.445-1.7-1.445zm-1.87 2.126c-.02-.455-.2-.843-.538-1.13-.396-.34-1.045-.516-1.928-.516-1.096 0-1.895.275-2.378.823-.427.48-.616 1.13-.562 1.93.078 1.15.654 1.83 1.7 2.03.3.06.602.085.908.085.836 0 1.547-.215 2.12-.642.6-.45.922-1.106.963-1.96.012-.206.012-.41 0-.62zm7.143-6.42A11.517 11.517 0 0 0 11.96 1C5.9 1 1 5.925 1 12s4.9 11 10.96 11c6.057 0 10.957-4.925 10.957-11a11.082 11.082 0 0 0-5.41-9.224zm1.758 11.52c-.173 1.616-1.026 2.825-2.457 3.486-1.28.59-2.735.6-3.874.025-1.222-.614-1.892-1.782-2.025-3.524-.047-.597.234-.94.757-.96h.054c.484 0 .783.266.824.773.084 1.05.513 1.79 1.295 2.228.795.45 1.78.442 2.646.002.893-.452 1.41-1.218 1.51-2.264.08-.853-.255-1.573-.974-2.062a4.576 4.576 0 0 0-1.424-.627c-1.396-.388-2.67-.788-3.056-2.5-.236-1.05.02-2.083.743-2.924.79-.92 2.053-1.407 3.553-1.365 1.488.03 2.7.585 3.398 1.564.717 1 .917 2.22.565 3.424-.132.456-.59.7-1.066.6-.453-.098-.718-.466-.632-.962.247-.942.115-1.72-.375-2.225-.562-.578-1.56-.763-2.528-.466-1.01.308-1.53.943-1.4 1.696.115.654.85 1.012 1.943 1.256 1.734.382 3.01.996 3.4 2.844z"/></svg>
+                </div>
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform rotate-3 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="cPanel">
+                  <svg viewBox="0 0 24 24" fill="#FF6C2C" xmlns="http://www.w3.org/2000/svg"><path d="M12 0a12 12 0 1 0 12 12A12 12 0 0 0 12 0zm0 21.6a9.6 9.6 0 1 1 9.6-9.6 9.6 9.6 0 0 1-9.6 9.6zm4.8-14.4c-2.4 0-4.8 2.4-4.8 4.8s2.4 4.8 4.8 4.8c1.44 0 2.88-.72 3.84-1.92l-1.92-1.92a2.4 2.4 0 0 1-1.92.96c-1.44 0-2.4-1.2-2.4-2.88s.96-2.88 2.4-2.88a2.4 2.4 0 0 1 1.92.96l1.92-1.92C19.68 7.92 18.24 7.2 16.8 7.2zM7.2 7.2c-2.4 0-4.8 2.4-4.8 4.8s2.4 4.8 4.8 4.8c1.44 0 2.88-.72 3.84-1.92l-1.92-1.92a2.4 2.4 0 0 1-1.92.96c-1.44 0-2.4-1.2-2.4-2.88s.96-2.88 2.4-2.88a2.4 2.4 0 0 1 1.92.96l1.92-1.92C10.08 7.92 8.64 7.2 7.2 7.2z"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- --- SECTION 3: WORK EXPERIENCE --- -->
+        <div class="relative z-10 mb-24 fade-up">
+          <div class="text-center mb-12 relative">
+            <h2 class="font-marker text-[28px] md:text-[32px] tracking-wide inline-block relative z-10 bg-white px-6 py-2 border-2 border-slate-200 transform rotate-[-1deg] drop-shadow-sm text-slate-900">
+              WORK EXPERIENCE
+            </h2>
+          </div>
+
+          <div class="relative max-w-4xl mx-auto">
+             <div class="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-[3px] bg-slate-200 border-l border-dashed border-slate-400 transform md:-translate-x-1/2 z-0"></div>
+
+             <div class="space-y-12 relative z-10">
+                <!-- Exp 1 -->
+                <div class="flex flex-col md:flex-row items-center justify-between w-full md:flex-row-reverse group">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div class="absolute left-[20px] md:left-1/2 w-5 h-5 bg-blue-600 rounded-full border-4 border-white shadow-md transform -translate-x-1/2 mt-5 md:mt-0 z-20 group-hover:scale-125 group-hover:bg-blue-500 transition-all duration-300"></div>
+
+                    <div class="w-full md:w-5/12 pl-12 md:pl-0">
+                       <div class="bg-white p-6 border border-slate-200 drop-shadow-scrapbook relative rotate-[1deg] transition-transform duration-300 group-hover:-translate-y-1">
+                          <div class="scrap-tape -top-3 left-4 w-20"></div>
+                          <div class="font-marker text-[12px] text-blue-600 mb-1.5 tracking-wider">March 2024 – Present</div>
+                          <h3 class="font-marker text-lg leading-tight mb-2 text-slate-900">WordPress Developer</h3>
+                          <div class="font-hand font-semibold text-[13px] uppercase tracking-wide text-slate-500 mb-3 flex items-center gap-1.5">
+                            <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Ross McKinley Accountants Ltd (UK)
+                          </div>
+                          <p class="font-hand text-[14px] text-slate-600 leading-relaxed">
+                            Developing and managing websites for UK-based clients. Building responsive layouts using Elementor Pro, customizing themes, improving website speed, and handling updates/security remotely.
+                          </p>
+                       </div>
+                    </div>
+                </div>
+
+                <!-- Exp 2 -->
+                <div class="flex flex-col md:flex-row items-center justify-between w-full group">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div class="absolute left-[20px] md:left-1/2 w-5 h-5 bg-red-500 rounded-full border-4 border-white shadow-md transform -translate-x-1/2 mt-5 md:mt-0 z-20 group-hover:scale-125 group-hover:bg-red-400 transition-all duration-300"></div>
+
+                    <div class="w-full md:w-5/12 pl-12 md:pl-0">
+                       <div class="bg-white p-6 border border-slate-200 drop-shadow-scrapbook relative rotate-[-1deg] transition-transform duration-300 group-hover:-translate-y-1">
+                          <div class="scrap-tape -top-3 right-4 w-20"></div>
+                          <div class="font-marker text-[12px] text-red-500 mb-1.5 tracking-wider">June 2023 – Feb 2024</div>
+                          <h3 class="font-marker text-lg leading-tight mb-2 text-slate-900">WordPress Dev (Intern)</h3>
+                          <div class="font-hand font-semibold text-[13px] uppercase tracking-wide text-slate-500 mb-3 flex items-center gap-1.5">
+                            <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Odesigning Sol — Islamabad
+                          </div>
+                          <p class="font-hand text-[14px] text-slate-600 leading-relaxed">
+                            Worked on real client websites using Elementor and WordPress themes. Built responsive sections using HTML and CSS, assisted in content updates, and gained hands-on live project experience.
+                          </p>
+                       </div>
+                    </div>
+                </div>
+             </div>
+          </div>
+        </div>
+
+        <!-- --- SECTION 4: PROJECTS PORTFOLIO --- -->
+        <div id="work" class="relative z-10 mb-24 pt-10 fade-up">
+          <div class="text-center mb-10 relative">
+            <h2 class="font-marker text-[36px] md:text-[44px] tracking-wide inline-block relative z-10 text-slate-900">
+              MY WORK
+              <svg class="absolute w-[110%] h-6 -bottom-3 -left-[5%] text-blue-500 opacity-80" viewBox="0 0 400 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 20 Q 100 5, 200 15 T 390 10" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </h2>
+            <p class="font-hand text-[16px] font-medium mt-6 text-slate-600">Below are some of the websites I have worked on:</p>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 mb-10" id="filter-buttons">
+             <button data-category="All" class="filter-btn btn-animate font-marker text-[14px] px-5 py-2 border border-slate-300 transition-all duration-300 bg-slate-900 text-white sticker-shadow rotate-[-1deg] scale-[1.02] z-10 rounded-sm">All</button>
+             <button data-category="Corporate" class="filter-btn btn-animate font-marker text-[14px] px-5 py-2 border border-slate-300 transition-all duration-300 bg-white text-slate-700 hover:bg-slate-50 rotate-[1deg] rounded-sm">Corporate</button>
+             <button data-category="Accounting" class="filter-btn btn-animate font-marker text-[14px] px-5 py-2 border border-slate-300 transition-all duration-300 bg-white text-slate-700 hover:bg-slate-50 rotate-[-1deg] rounded-sm">Accounting</button>
+             <button data-category="Other" class="filter-btn btn-animate font-marker text-[14px] px-5 py-2 border border-slate-300 transition-all duration-300 bg-white text-slate-700 hover:bg-slate-50 rotate-[1deg] rounded-sm">Other</button>
+          </div>
+
+          <div class="bg-dots p-6 sm:p-10 border border-slate-200/60 shadow-inner max-h-[850px] overflow-y-auto custom-scrollbar rounded-xl mb-12 bg-white/40 backdrop-blur-sm">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+              
+              <!-- 1. Tyrese Gham -->
+              <div data-category="Other" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[-1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 right-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://thetyresegham.co.uk/?w=600" alt="The Tyrese Gham" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://thetyresegham.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">The Tyrese Gham</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Modern website layout & complete digital presence.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Layout</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Modern</span>
+                </div>
+              </div>
+
+              <!-- 2. FA Accountants -->
+              <div data-category="Accounting" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 left-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://faaccountants.com/?w=600" alt="FA Accountants" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://faaccountants.com/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">FA Accountants</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Professional, clean accounting firm website.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Financial</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Performance</span>
+                </div>
+              </div>
+
+              <!-- 3. FAAL -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[-1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 right-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://faal.co.uk/?w=600" alt="FAAL" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://faal.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">FAAL</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Corporate services & solutions portal.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Corporate</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Business</span>
+                </div>
+              </div>
+
+              <!-- 4. Pacific Horizon -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 left-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://pacifichorizon.ae/?w=600" alt="Pacific Horizon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://pacifichorizon.ae/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Pacific Horizon</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">UAE based corporate business integration & booking.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Corporate</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Booking</span>
+                </div>
+              </div>
+
+              <!-- 5. Estate Links Ltd -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[-1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 right-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://estatelinksltd.com/?w=600" alt="Estate Links Ltd" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://estatelinksltd.com/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Estate Links Ltd</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Clear structure for real estate services and listings.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Real Estate</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Listings</span>
+                </div>
+              </div>
+
+              <!-- 6. Fiscal Focus -->
+              <div data-category="Accounting" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 left-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/http://fiscalfocus.aqftrading.co.uk/?w=600" alt="Fiscal Focus" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="http://fiscalfocus.aqftrading.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Fiscal Focus</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Accounting-focused website with strong content hierarchy.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Accounting</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Clean UI</span>
+                </div>
+              </div>
+              
+              <!-- 7. Global Link Consultants -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[-1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 right-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://globallinkconsultants.uk/?w=600" alt="Global Link" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://globallinkconsultants.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Global Link</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Corporate consulting website with structured branding.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Consulting</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Branding</span>
+                </div>
+              </div>
+
+              <!-- 8. AQF Trading -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 left-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://www.aqftrading.co.uk/?w=600" alt="AQF Trading" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://www.aqftrading.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">AQF Trading</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Business website with modern layout and SEO-friendly structure.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Business</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#SEO</span>
+                </div>
+              </div>
+
+              <!-- 9. Nexus Mansfield -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[-1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 right-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://nexusmansfield.com/?w=600" alt="Nexus Mansfield" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://nexusmansfield.com/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Nexus Mansfield</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Dynamic business portal and service display.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Business</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Corporate</span>
+                </div>
+              </div>
+              
+              <!-- 10. Ayurah Wellness -->
+              <div data-category="Other" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 left-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://ayuraholisticwellness.co.uk/?w=600" alt="Ayurah Wellness" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://ayuraholisticwellness.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Ayurah Wellness</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Wellness-focused design. Soft, engaging UI/UX.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Wellness</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#UI/UX</span>
+                </div>
+              </div>
+
+              <!-- 11. MedTax Advisors -->
+              <div data-category="Accounting" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[-1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 right-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://medtaxadvisors.co.uk/?w=600" alt="MedTax Advisors" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://medtaxadvisors.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">MedTax Advisors</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Niche accounting & tax advisory platform.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Niche</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Advisory</span>
+                </div>
+              </div>
+
+              <!-- 12. Cubeline London -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 left-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://cubelinelondonltd.co.uk/?w=600" alt="Cubeline London" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://cubelinelondonltd.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Cubeline London</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Clean corporate website. Highly responsive & fast.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Corporate</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Fast</span>
+                </div>
+              </div>
+
+            </div>
+            
+            <div id="no-projects" class="hidden text-center font-marker text-xl text-slate-400 py-10">No projects in this category yet!</div>
+          </div>
+
+          <!-- My Role Box -->
+          <div class="max-w-3xl mx-auto bg-blue-50/60 p-8 border border-blue-200 border-dashed rounded-md transform rotate-[-1deg] sticker-shadow relative transition-transform duration-500 hover:rotate-0">
+             <div class="scrap-tape -top-3 right-10 rotate-[4deg] !bg-[#c0dff0] !border-[#a1c6de]"></div>
+             <h3 class="font-marker text-xl text-blue-900 mb-5 flex items-center gap-2">
+                <i data-lucide="clipboard-check" class="w-5 h-5 text-blue-700"></i> My Role in These Projects:
+             </h3>
+             <ul class="grid sm:grid-cols-2 gap-4 font-hand text-[14px] text-slate-800">
+                <li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Designed and developed layouts using Elementor Pro</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Ensured full responsiveness across all devices</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Applied SEO-friendly structural best practices</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Integrated core features like forms, maps, and chats</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Improved overall performance and page loading speed</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Maintained strict consistency with client branding</li>
+             </ul>
+          </div>
+        </div>
+
+        <!-- --- SECTION 5: WHY ME & CTA --- -->
+        <div id="contact" class="relative z-10 flex flex-col md:flex-row gap-10 mt-16 mb-24 fade-up">
+          
+          <!-- Why Work With Me Checklist -->
+          <div class="md:w-1/2 bg-[#f9f4ec] p-8 torn-bottom drop-shadow-scrapbook rotate-[1deg] border border-[#e5dfd5] transition-transform duration-500 hover:rotate-0">
+            <div class="scrap-tape -top-4 left-1/2 -translate-x-1/2 rotate-[1deg]"></div>
+            <h2 class="font-marker text-2xl mb-6 text-amber-800 flex items-center gap-2 border-b border-amber-200 pb-3">
+               <i data-lucide="star" class="w-5 h-5 text-amber-600"></i> Why Work With Me?
+            </h2>
+            <ul class="font-hand text-[15px] space-y-4 text-slate-800">
+                <li class="flex items-start gap-3 leading-tight">
+                  <div class="bg-green-100 p-1 rounded-full shrink-0"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div>
+                  <span class="pt-0.5">Practical experience with real client projects</span>
+                </li>
+                <li class="flex items-start gap-3 leading-tight">
+                  <div class="bg-green-100 p-1 rounded-full shrink-0"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div>
+                  <span class="pt-0.5">Focus on clean, simple, and professional design</span>
+                </li>
+                <li class="flex items-start gap-3 leading-tight">
+                  <div class="bg-green-100 p-1 rounded-full shrink-0"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div>
+                  <span class="pt-0.5">Strong attention to performance and speed</span>
+                </li>
+                <li class="flex items-start gap-3 leading-tight">
+                  <div class="bg-green-100 p-1 rounded-full shrink-0"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div>
+                  <span class="pt-0.5">Experience working with international clients</span>
+                </li>
+                <li class="flex items-start gap-3 leading-tight">
+                  <div class="bg-green-100 p-1 rounded-full shrink-0"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div>
+                  <span class="pt-0.5">Reliable communication and support</span>
+                </li>
+                <li class="flex items-start gap-3 leading-tight">
+                  <div class="bg-green-100 p-1 rounded-full shrink-0"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div>
+                  <span class="pt-0.5">Ability to understand business requirements clearly</span>
+                </li>
+            </ul>
+          </div>
+
+          <!-- CTA Area with WhatsApp -->
+          <div class="md:w-1/2 flex flex-col items-center justify-center text-center p-8">
+            <h2 class="font-marker text-3xl md:text-4xl mb-4 leading-tight text-slate-900">Let's Work <br/> <span class="text-blue-600">Together!</span></h2>
+            <p class="font-hand text-[15px] text-slate-600 mb-8 max-w-sm">
+              If you’re looking for a reliable WordPress developer to build or improve your website, feel free to get in touch.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 w-full justify-center items-center">
+              <a href="https://wa.me/923483535923" target="_blank" rel="noreferrer" class="btn-animate bg-[#25D366] text-white font-marker text-[14px] px-6 py-3.5 rotate-[-1deg] sticker-shadow border border-[#20ba59] flex items-center justify-center gap-2 w-full sm:w-auto rounded-sm">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WHATSAPP ME
+              </a>
+              <a href="mailto:zulfiqarali99.dev@gmail.com" class="btn-animate bg-red-500 hover:bg-red-600 text-white font-marker text-[14px] px-6 py-3.5 rotate-[1deg] sticker-shadow border border-red-600 flex items-center justify-center w-full sm:w-auto rounded-sm">
+                EMAIL ME
+              </a>
+            </div>
+            
+            <!-- Social Links -->
+            <div class="flex gap-4 font-marker text-[12px] mt-8 justify-center flex-wrap">
+               <a href="https://www.behance.net/zulfiqar99" target="_blank" rel="noreferrer" class="text-blue-600 hover:text-blue-800 flex items-center gap-1.5 transition-colors">
+                 BEHANCE <i data-lucide="external-link" class="w-3 h-3"></i>
+               </a>
+               <span class="text-slate-300">•</span>
+               <a href="https://www.linkedin.com/in/zulfiqarali99/" target="_blank" rel="noreferrer" class="text-blue-800 hover:text-blue-900 flex items-center gap-1.5 transition-colors">
+                 LINKEDIN <i data-lucide="external-link" class="w-3 h-3"></i>
+               </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- --- SECTION 6: NETLIFY CONTACT FORM --- -->
+        <div class="relative z-10 flex justify-center mb-10 fade-up">
+            <div class="bg-[#fffdf7] border border-[#e5dfd5] p-8 pt-12 torn-bottom drop-shadow-scrapbook relative w-full max-w-lg transition-transform duration-500 hover:-translate-y-1">
+               <div class="scrap-tape -top-3 left-1/2 -translate-x-1/2"></div>
+               <div class="absolute top-4 left-6 flex gap-2">
+                 <div class="w-3 h-3 rounded-full bg-slate-700 shadow-inner"></div>
+                 <div class="w-3 h-3 rounded-full bg-slate-700 shadow-inner"></div>
+                 <div class="w-3 h-3 rounded-full bg-slate-700 shadow-inner"></div>
+               </div>
+               
+               <h3 class="font-marker text-2xl mb-6 text-center text-slate-900">Drop a Quick Note!</h3>
+               
+               <!-- Netlify AJAX Form -->
+               <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-6 font-hand text-[15px]">
+                 <!-- Required Hidden Inputs for Netlify -->
+                 <input type="hidden" name="form-name" value="contact" />
+                 <p class="hidden">
+                    <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
+                 </p>
+
+                 <div class="relative">
+                   <label class="block text-slate-600 mb-1 font-semibold text-[13px] uppercase tracking-wider">Name</label>
+                   <input type="text" name="name" required class="form-input-styled w-full bg-transparent outline-none pt-2 pb-1.5 font-sans text-slate-800" placeholder="John Doe" />
+                 </div>
+                 <div class="relative">
+                   <label class="block text-slate-600 mb-1 font-semibold text-[13px] uppercase tracking-wider">Email</label>
+                   <input type="email" name="email" required class="form-input-styled w-full bg-transparent outline-none pt-2 pb-1.5 font-sans text-slate-800" placeholder="john@example.com" />
+                 </div>
+                 <div class="relative">
+                   <label class="block text-slate-600 mb-1 font-semibold text-[13px] uppercase tracking-wider">Message</label>
+                   <textarea rows="3" name="message" required class="form-input-styled w-full bg-transparent outline-none pt-2 pb-1.5 font-sans text-slate-800 resize-none" placeholder="Tell me about your project..."></textarea>
+                 </div>
+                 
+                 <button type="submit" id="submitBtn" class="btn-animate mt-8 bg-slate-900 hover:bg-slate-800 text-white font-marker px-6 py-3.5 rotate-[1deg] hover:rotate-0 flex items-center gap-2 sticker-shadow w-full justify-center text-[15px] disabled:opacity-70 disabled:cursor-not-allowed rounded-sm">
+                   <span>SEND MESSAGE</span> <i data-lucide="send" class="w-[18px] h-[18px]"></i>
+                 </button>
+               </form>
+
+               <!-- Success Message Animation (Hidden initially) -->
+               <div id="successMessage" class="hidden flex-col items-center justify-center py-8 space-y-3 text-center opacity-0 transition-opacity duration-500">
+                   <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-3 sticker-shadow transform rotate-[5deg] scale-0 animate-[popIn_0.5s_ease-out_forwards]">
+                       <i data-lucide="check" class="w-8 h-8 text-green-600"></i>
+                   </div>
+                   <h4 class="font-marker text-2xl text-green-700">Sent Successfully!</h4>
+                   <p class="font-hand font-medium text-slate-600 text-[15px]">Thanks for reaching out. I'll get back to you soon!</p>
+                   <button id="resetFormBtn" class="mt-5 text-blue-600 font-marker text-[12px] underline underline-offset-4 hover:text-blue-800 transition-colors">
+                      Send another message
+                   </button>
+               </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Torn Black Bottom Border -->
+    <div class="absolute bottom-0 left-0 w-full h-16 bg-slate-900 torn-edge-rough z-50 flex items-center justify-center">
+        <p class="text-white/50 font-marker text-[11px] tracking-[0.2em] mt-4">ZULFIQAR ALI • WORDPRESS DEV • ISLAMABAD</p>
+    </div>
+
+    <style>
+        /* Extra keyframes for success popup animation */
+        @keyframes popIn {
+            0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+            80% { transform: scale(1.1) rotate(8deg); opacity: 1; }
+            100% { transform: scale(1) rotate(5deg); opacity: 1; }
+        }
+    </style>
+
+    <!-- Script for Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // --- 1. Fade-In Scroll Animation ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // --- 2. Filtering Logic ---
+        const buttons = document.querySelectorAll('.filter-btn');
+        const projects = document.querySelectorAll('.project-card');
+        const noProjectsMsg = document.getElementById('no-projects');
+
+        const activeClasses = ['bg-slate-900', 'text-white', 'sticker-shadow', 'scale-[1.02]', 'z-10'];
+        const inactiveClasses = ['bg-white', 'text-slate-700', 'hover:bg-slate-50'];
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.getAttribute('data-category');
+
+                // Reset buttons
+                buttons.forEach(b => {
+                    b.classList.remove(...activeClasses);
+                    b.classList.add(...inactiveClasses);
+                });
+
+                // Set active
+                btn.classList.remove(...inactiveClasses);
+                btn.classList.add(...activeClasses);
+
+                // Filter logic
+                let visibleCount = 0;
+                projects.forEach(project => {
+                    const projectCategory = project.getAttribute('data-category');
+                    if (category === 'All' || projectCategory === category) {
+                        project.style.display = 'block';
+                        setTimeout(() => project.style.opacity = '1', 50);
+                        visibleCount++;
+                    } else {
+                        project.style.opacity = '0';
+                        setTimeout(() => project.style.display = 'none', 300);
+                    }
+                });
+
+                if (visibleCount === 0) {
+                    setTimeout(() => noProjectsMsg.classList.remove('hidden'), 300);
+                } else {
+                    noProjectsMsg.classList.add('hidden');
+                }
+            });
+        });
+
+        // --- 3. Netlify AJAX Form Submission ---
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        const resetFormBtn = document.getElementById('resetFormBtn');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+            
+            // Loading State
+            const originalBtnContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span>SENDING...</span> <i data-lucide="loader-2" class="w-[18px] h-[18px] animate-spin"></i>';
+            submitBtn.disabled = true;
+            lucide.createIcons();
+
+            const formData = new FormData(contactForm);
+
+            try {
+                let currentUrl = window.location.href;
+                
+                // Workaround for blob/sandbox preview environments to show the success animation safely
+                if (currentUrl.startsWith('blob:')) {
+                    await new Promise(resolve => setTimeout(resolve, 1200));
+                } else {
+                    // Post directly to the current URL for Netlify handling
+                    const response = await fetch(currentUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams(formData).toString()
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok.');
+                    }
+                }
+
+                // Smooth Transition to Success State
+                contactForm.style.opacity = '0';
+                setTimeout(() => {
+                    contactForm.classList.add('hidden');
+                    successMessage.classList.remove('hidden');
+                    successMessage.classList.add('flex');
+                    setTimeout(() => successMessage.style.opacity = '1', 50);
+                }, 300);
+
+            } catch (error) {
+                alert('Oops! There was a problem submitting your form. Please try reaching out via WhatsApp or Email directly.');
+                console.error(error);
+            } finally {
+                // Restore button state in background
+                submitBtn.innerHTML = originalBtnContent;
+                submitBtn.disabled = false;
+                lucide.createIcons();
+            }
+        });
+
+        // Reset Form Logic
+        resetFormBtn.addEventListener('click', () => {
+            successMessage.style.opacity = '0';
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+                successMessage.classList.remove('flex');
+                
+                contactForm.reset();
+                contactForm.classList.remove('hidden');
+                setTimeout(() => contactForm.style.opacity = '1', 50);
+            }, 300);
+        });
+
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zulfiqar Ali - WordPress Developer</title>
+    
+    <!-- Modern Premium Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Updated Typography & Smoothing */
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .font-marker { font-family: 'Poppins', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; }
+        .font-hand { font-family: 'Inter', sans-serif; font-weight: 500; }
+
+        /* Background Textures */
+        .bg-grid-paper {
+            background-color: #eef1f6;
+            background-image: 
+                linear-gradient(#c2cedb 1px, transparent 1px),
+                linear-gradient(90deg, #c2cedb 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center top;
+        }
+
+        .bg-white-grid {
+            background-color: #ffffff;
+            background-image: 
+                linear-gradient(#e2e8f0 1px, transparent 1px),
+                linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+            background-size: 25px 25px;
+        }
+        
+        .bg-dots {
+            background-image: radial-gradient(#cbd5e1 2px, transparent 2px);
+            background-size: 20px 20px;
+        }
+
+        /* Enhanced Scrapbook Elements */
+        .drop-shadow-scrapbook { filter: drop-shadow(0px 8px 12px rgba(0,0,0,0.08)); }
+        .sticker-shadow { filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.12)); }
+        
+        /* Realistic Tape Effect */
+        .scrap-tape {
+            position: absolute;
+            height: 28px;
+            width: 100px;
+            background-color: rgba(235, 212, 161, 0.85);
+            border-left: 1px solid rgba(194, 163, 91, 0.3);
+            border-right: 1px solid rgba(194, 163, 91, 0.3);
+            backdrop-filter: blur(4px);
+            mix-blend-mode: multiply;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            z-index: 20;
+        }
+
+        /* Torn Edges */
+        .torn-bottom { clip-path: polygon(0 0, 100% 0, 100% 96%, 98% 99%, 95% 95%, 92% 100%, 88% 96%, 85% 99%, 80% 95%, 75% 100%, 70% 96%, 65% 99%, 60% 95%, 55% 98%, 50% 96%, 45% 100%, 40% 96%, 35% 99%, 30% 95%, 25% 100%, 20% 96%, 15% 99%, 10% 95%, 5% 98%, 0 96%); }
+        .torn-top { clip-path: polygon(0 4%, 5% 1%, 10% 5%, 15% 1%, 20% 4%, 25% 0, 30% 5%, 35% 1%, 40% 4%, 45% 0, 50% 5%, 55% 1%, 60% 5%, 65% 1%, 70% 4%, 75% 0, 80% 5%, 85% 1%, 90% 5%, 95% 1%, 100% 4%, 100% 100%, 0 100%); }
+        .torn-edge-rough { clip-path: polygon(0 0, 100% 0, 100% 100%, 98% 97%, 95% 100%, 91% 96%, 87% 100%, 82% 95%, 78% 99%, 74% 96%, 70% 100%, 65% 95%, 61% 99%, 57% 95%, 52% 100%, 48% 96%, 43% 99%, 39% 95%, 35% 100%, 30% 96%, 26% 99%, 22% 95%, 17% 100%, 13% 96%, 9% 99%, 4% 95%, 0 100%); }
+        
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { height: 8px; width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; border-radius: 4px; border: 1px solid #e2e8f0;}
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        /* Smooth Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Modern Button Clicks */
+        .btn-animate {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-animate:hover {
+            transform: scale(1.02);
+            filter: brightness(1.05);
+        }
+        .btn-animate:active {
+            transform: scale(0.97) !important;
+        }
+
+        /* Input Form Focus Enhancement */
+        .form-input-styled {
+            transition: all 0.3s ease;
+            border-bottom-width: 2px;
+            border-color: #cbd5e1;
+        }
+        .form-input-styled:focus {
+            background-color: rgba(255, 255, 255, 0.6);
+            border-color: #2563eb;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            padding-left: 12px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#e8ebf1] text-slate-800 overflow-x-hidden relative selection:bg-blue-200 pb-16">
+
+    <!-- Main Container -->
+    <div class="bg-grid-paper min-h-screen relative max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-16 pb-32 overflow-hidden">
+        
+        <!-- Decorative Top Elements -->
+        <div class="absolute top-10 right-[10%] text-blue-400 rotate-12 drop-shadow-sm hidden md:block fade-up">
+           <i data-lucide="paperclip" class="w-10 h-10" stroke-width="2"></i>
+        </div>
+        <div class="absolute top-24 right-[5%] text-red-400 -rotate-12 drop-shadow-sm hidden md:block fade-up" style="transition-delay: 0.1s;">
+           <i data-lucide="paperclip" class="w-10 h-10" stroke-width="2"></i>
+        </div>
+
+        <!-- --- SECTION 1: HERO & ABOUT --- -->
+        <div class="relative z-10 flex flex-col lg:flex-row gap-12 mb-20 mt-8 fade-up">
+          
+          <div class="lg:w-7/12 relative">
+            <!-- Trust Badge -->
+            <div class="inline-flex items-center gap-2 bg-yellow-300 px-4 py-2 rotate-[-1deg] font-marker text-[13px] tracking-wide sticker-shadow mb-8 border-2 border-yellow-400 text-slate-900 rounded-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-green-700"></i>
+              ELEMENTOR PRO EXPERT • FAST WEBSITES • UK CLIENTELE
+            </div>
+
+            <!-- Hero Title -->
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+              <h1 class="font-marker text-3xl md:text-5xl tracking-wide text-slate-900">I AM</h1>
+              <div class="flex items-center ml-1 flex-wrap">
+                <!-- Magazine Ransom Letters -->
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#1f5799] rotate-[-3deg] text-white font-marker rounded-sm">Z</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#f0a92e] rotate-[2deg] text-slate-900 font-marker rounded-sm">U</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#d94838] rotate-[-2deg] text-white font-marker rounded-sm">L</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#e7cd3d] rotate-[4deg] text-slate-900 font-marker rounded-sm">F</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#992665] rotate-[-2deg] text-white font-marker rounded-sm">I</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-white rotate-[3deg] text-slate-900 font-marker border border-slate-200 rounded-sm">Q</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#e4ded5] rotate-[-1deg] text-slate-900 font-marker rounded-sm">A</span>
+                <span class="inline-flex items-center justify-center w-10 h-12 mx-[2px] font-bold text-3xl shadow-sm bg-[#c42828] rotate-[2deg] text-white font-marker rounded-sm">R</span>
+              </div>
+            </div>
+
+            <h2 class="font-marker text-lg md:text-xl text-blue-900 mb-6 bg-white/90 inline-block px-4 py-2.5 rotate-[1deg] border border-blue-100 sticker-shadow leading-snug rounded-sm">
+              Building Fast, Professional WordPress Websites<br class="hidden md:block"/> for Growing Businesses
+            </h2>
+
+            <div class="font-hand text-[17px] text-slate-700 leading-relaxed max-w-xl mb-10 space-y-4">
+              <p>
+                WordPress Developer based in Islamabad, working with a UK-based company to deliver responsive, SEO-friendly, and high-performance websites using Elementor Pro.
+              </p>
+              <p>
+                With over <span class="font-bold text-slate-900">2 years of practical experience</span>, my goal is simple: to build websites that help businesses present themselves professionally and grow online.
+              </p>
+            </div>
+
+            <!-- Hero CTA Buttons -->
+            <div class="flex flex-wrap gap-4 mb-12">
+              <a href="#work" class="btn-animate bg-blue-600 hover:bg-blue-700 text-white font-marker text-[14px] px-7 py-3.5 rotate-[-1deg] sticker-shadow border border-blue-800 flex items-center gap-2 rounded-sm">
+                VIEW MY WORK <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#contact" class="btn-animate bg-white hover:bg-slate-50 text-slate-900 font-marker text-[14px] px-7 py-3.5 rotate-[1deg] sticker-shadow border border-slate-300 flex items-center gap-2 rounded-sm">
+                CONTACT ME <i data-lucide="message-square" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <!-- Contact Sticky Note -->
+            <div class="relative mb-8 drop-shadow-scrapbook rotate-[-1deg] max-w-sm transition-transform duration-500 hover:rotate-0">
+              <div class="bg-[#fcf3d9] p-6 pb-8 torn-bottom border border-[#e8ddb7]">
+                <div class="scrap-tape -top-3 left-1/2 -translate-x-1/2 rotate-[-2deg]"></div>
+                <h2 class="font-marker text-xl mb-5 flex items-center gap-2 text-amber-900 border-b border-amber-200/50 pb-2">
+                  <i data-lucide="contact-2" class="w-5 h-5 text-amber-700" stroke-width="2.5"></i> QUICK INFO 
+                </h2>
+                <ul class="font-hand text-[15px] space-y-3.5 text-slate-800">
+                  <li class="flex items-center gap-3">
+                    <div class="bg-blue-100 p-1.5 rounded-full"><i data-lucide="mail" class="w-4 h-4 text-blue-600"></i></div>
+                    <a href="mailto:zulfiqarali99.dev@gmail.com" class="hover:text-blue-700 transition-colors">zulfiqarali99.dev@gmail.com</a>
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <div class="bg-green-100 p-1.5 rounded-full"><i data-lucide="phone" class="w-4 h-4 text-green-600"></i></div>
+                    <a href="https://wa.me/923483535923" target="_blank" class="hover:text-green-700 transition-colors">+92-3483535923</a>
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <div class="bg-red-100 p-1.5 rounded-full"><i data-lucide="map-pin" class="w-4 h-4 text-red-500"></i></div>
+                    <span>Islamabad, Pakistan</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image Profile -->
+          <div class="lg:w-5/12 relative mt-10 lg:mt-0 flex justify-center lg:justify-end items-start">
+            <div class="relative z-20 drop-shadow-scrapbook rotate-[3deg] w-72 sm:w-[340px] mb-16 transition-transform duration-500 hover:rotate-[1deg]">
+              <div class="bg-white p-4 pb-16 border border-slate-200 rounded-sm">
+                <div class="w-full aspect-[4/5] bg-slate-200 overflow-hidden relative rounded-sm">
+                  <img 
+                    src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?q=80&w=800&auto=format&fit=crop" 
+                    alt="Workspace" 
+                    class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  />
+                  <div class="absolute inset-0 bg-blue-900/10 mix-blend-overlay"></div>
+                </div>
+                <div class="absolute bottom-5 right-5 text-slate-700 rotate-[-3deg] font-marker text-[15px] opacity-80 flex items-center gap-2">
+                  Building the web <i data-lucide="rocket" class="w-4 h-4"></i>
+                </div>
+              </div>
+              
+              <!-- Name Tag Overlay -->
+              <div class="absolute -bottom-6 -left-6 rotate-[-5deg] sticker-shadow bg-white rounded border border-slate-200 w-48 overflow-hidden text-center z-30">
+                <div class="bg-red-600 text-white font-marker text-[15px] py-1.5 tracking-wider border-b-2 border-red-700">
+                  HELLO <br/><span class="text-[9px] uppercase font-sans font-semibold tracking-normal block -mt-1 opacity-90">I AM A</span>
+                </div>
+                <div class="py-2.5 font-marker text-[14px] leading-tight text-slate-900">
+                  WORDPRESS<br/>DEVELOPER
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- --- SECTION 2: SERVICES & SKILLS --- -->
+        <div class="relative z-10 flex flex-col lg:flex-row gap-10 mb-24 fade-up">
+          <!-- Services Card -->
+          <div class="lg:w-1/3 relative drop-shadow-scrapbook rotate-[1deg] transition-transform duration-500 hover:rotate-0">
+            <div class="bg-[#f0f7ea] p-8 pb-10 torn-bottom border border-[#d2e5c8] h-full">
+              <div class="scrap-tape -top-3 right-8 rotate-[4deg] !bg-[#c7dec1] !border-[#a8c2a1]"></div>
+              <h2 class="font-marker text-2xl mb-8 flex items-center gap-3 text-green-900 border-b border-green-200/60 pb-3">
+                <i data-lucide="terminal-square" class="w-6 h-6"></i> WHAT I DO 
+              </h2>
+              
+              <div class="space-y-7 font-hand">
+                <div class="group">
+                  <h3 class="text-[16px] font-bold text-slate-900 flex items-center gap-2.5 mb-1.5 transition-colors group-hover:text-blue-700">
+                    <div class="bg-blue-100 p-1.5 rounded text-blue-600"><i data-lucide="monitor" class="w-4 h-4"></i></div>
+                    WP Development
+                  </h3>
+                  <p class="text-[14px] text-slate-600 leading-relaxed pl-10">Custom websites built using Elementor Pro tailored to business goals.</p>
+                </div>
+                <div class="group">
+                  <h3 class="text-[16px] font-bold text-slate-900 flex items-center gap-2.5 mb-1.5 transition-colors group-hover:text-yellow-600">
+                    <div class="bg-yellow-100 p-1.5 rounded text-yellow-600"><i data-lucide="zap" class="w-4 h-4"></i></div>
+                    Speed Optimization
+                  </h3>
+                  <p class="text-[14px] text-slate-600 leading-relaxed pl-10">Enhancing Core Web Vitals, loading speed, and overall site performance.</p>
+                </div>
+                <div class="group">
+                  <h3 class="text-[16px] font-bold text-slate-900 flex items-center gap-2.5 mb-1.5 transition-colors group-hover:text-purple-600">
+                    <div class="bg-purple-100 p-1.5 rounded text-purple-600"><i data-lucide="smartphone" class="w-4 h-4"></i></div>
+                    SEO & Responsive
+                  </h3>
+                  <p class="text-[14px] text-slate-600 leading-relaxed pl-10">Fully responsive layouts across devices with solid on-page SEO structure.</p>
+                </div>
+                <div class="group">
+                  <h3 class="text-[16px] font-bold text-slate-900 flex items-center gap-2.5 mb-1.5 transition-colors group-hover:text-green-700">
+                    <div class="bg-green-100 p-1.5 rounded text-green-600"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+                    Maintenance
+                  </h3>
+                  <p class="text-[14px] text-slate-600 leading-relaxed pl-10">Regular plugin updates, automated backups, and basic security management.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills Grid -->
+          <div class="lg:w-2/3 relative bg-white-grid p-8 md:p-10 torn-top drop-shadow-scrapbook rotate-[-1deg] transition-transform duration-500 hover:rotate-0">
+            <div class="scrap-tape -top-3 left-12 rotate-[-3deg]"></div>
+            <h2 class="font-marker text-2xl mb-8 text-slate-900 border-b border-slate-200 pb-3 flex items-center gap-3">
+               <i data-lucide="cpu" class="w-6 h-6 text-slate-700"></i> TECHNICAL SKILLS
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-x-12 gap-y-8 font-hand">
+              <div class="space-y-7">
+                <div>
+                  <h3 class="font-marker text-[14px] text-blue-700 mb-1.5 tracking-wider">CMS & Builders</h3>
+                  <p class="text-[15px] text-slate-700 font-medium">WordPress, Elementor Pro, WPBakery</p>
+                </div>
+                <div>
+                  <h3 class="font-marker text-[14px] text-red-600 mb-1.5 tracking-wider">Frontend</h3>
+                  <p class="text-[15px] text-slate-700 font-medium">HTML5, CSS3, PHP Fundamentals</p>
+                </div>
+                <div>
+                  <h3 class="font-marker text-[14px] text-green-700 mb-1.5 tracking-wider">SEO & Performance</h3>
+                  <p class="text-[15px] text-slate-700 font-medium">Yoast SEO, Image Opt, Caching Plugins</p>
+                </div>
+                <div>
+                  <h3 class="font-marker text-[14px] text-orange-600 mb-1.5 tracking-wider">Tools & Hosting</h3>
+                  <p class="text-[15px] text-slate-700 font-medium">WooCommerce, CF7, cPanel, Migrations</p>
+                </div>
+              </div>
+
+              <!-- Inline SVGs Grid -->
+              <div class="bg-slate-50/80 border border-slate-200 p-6 rounded-lg flex flex-wrap gap-4 items-center justify-center content-start shadow-inner">
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform rotate-2 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="WordPress">
+                  <svg viewBox="0 0 24 24" fill="#21759b" xmlns="http://www.w3.org/2000/svg"><path d="M12.158 12.786l-2.698 7.84c.806.236 1.657.365 2.54.365 1.047 0 2.05-.18 2.986-.51-.024-.037-.046-.078-.065-.123l-2.762-7.57zM3.008 12c0 3.56 2.07 6.634 5.068 8.092L3.788 8.34c-.496 1.136-.78 2.4-.78 3.66zm9.932-5.463c-1.282 0-2.02.664-2.02 1.584 0 1.023.856 1.306 1.767 1.688.828.337 1.488.644 1.488 1.34 0 .848-.84 1.423-1.92 1.423-.847 0-1.614-.24-2.228-.68l-.48 1.403c.732.415 1.705.703 2.775.703 1.572 0 2.417-.745 2.417-1.745 0-1.004-.805-1.353-1.782-1.72-.733-.284-1.422-.55-1.422-1.2 0-.623.633-1.042 1.503-1.042.667 0 1.25.184 1.782.463l.478-1.402c-.59-.32-1.44-.51-2.358-.51zM12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 23.016c-6.075 0-11.016-4.94-11.016-11.016S5.925.984 12 .984 23.016 5.925 23.016 12 18.075 23.016 12 23.016zM20.25 12c0-1.713-.483-3.313-1.328-4.664l-4.503 12.016c2.818-1.597 4.708-4.57 4.708-7.925z"/></svg>
+                </div>
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform -rotate-3 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="Elementor">
+                  <svg viewBox="0 0 24 24" fill="#92003B" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm-1.894 17.306H7.172V6.694h2.934v10.612zm6.722 0h-5.06v-2.316h5.06v2.316zm0-4.148h-5.06V10.84h5.06v2.318zm0-4.146h-5.06V6.694h5.06v2.318z"/></svg>
+                </div>
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform rotate-3 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="HTML5">
+                  <svg viewBox="0 0 24 24" fill="#E34F26" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718h10.059l.258-2.906H5.063l.8 9.36h9.178l-.341 3.733-3.418.924-3.415-.924-.22-2.47H4.757l.385 4.965 5.83 1.625 5.823-1.625.688-7.96H8.531z"/></svg>
+                </div>
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform -rotate-2 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="CSS3">
+                  <svg viewBox="0 0 24 24" fill="#1572B6" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.125H4.805l.235 2.625h11.581l-.22 2.625H5.275l.23 2.625h10.665l-.47 5.25-4.225 1.185-4.225-1.185-.235-2.625H4.075l.35 4.88 7.05 1.95 7.05-1.95 1.055-12.755z"/></svg>
+                </div>
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform rotate-2 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="PHP">
+                  <svg viewBox="0 0 24 24" fill="#777BB4" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C5.37 2 0 7.37 0 14c0 3.82 1.76 7.21 4.54 9.47L6.82 16H3.34l1.37-6.52H8.3L7 16h3.48l1.37-6.52h3.58c1.6 0 2.68.78 2.68 2.18 0 1.25-.8 2.06-2.02 2.14l-1.52.06v1.94l2.84-.08c2.18-.08 3.55-1.56 3.55-3.8 0-2.32-1.74-3.66-4.48-3.66h-5.46l.32-1.54h5.26c2.4 0 4.14.92 4.14 2.86 0 .58-.16 1.14-.42 1.62A11.996 11.996 0 0 0 24 14c0-6.63-5.37-12-12-12zm7.4 14h-3.48l-1.37 6.52h-2.12L13.8 16h-3.48l-1.68 8H12c6.63 0 12-5.37 12-12 0-.66-.06-1.31-.16-1.94-.38 2.04-1.74 3.48-4.44 3.48z"/></svg>
+                </div>
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform -rotate-4 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="WooCommerce">
+                  <svg viewBox="0 0 24 24" fill="#96588a" xmlns="http://www.w3.org/2000/svg"><path d="M16.942 9.07c-1.127 0-1.72.632-1.72 1.666 0 .977.53 1.582 1.52 1.582.784 0 1.488-.344 1.776-1.137.075-.208.125-.436.125-.666 0-1.04-.69-1.445-1.7-1.445zm-4.708 0c-1.126 0-1.718.632-1.718 1.666 0 .977.53 1.582 1.52 1.582.784 0 1.488-.344 1.775-1.137.076-.208.126-.436.126-.666 0-1.04-.69-1.445-1.7-1.445zm-1.87 2.126c-.02-.455-.2-.843-.538-1.13-.396-.34-1.045-.516-1.928-.516-1.096 0-1.895.275-2.378.823-.427.48-.616 1.13-.562 1.93.078 1.15.654 1.83 1.7 2.03.3.06.602.085.908.085.836 0 1.547-.215 2.12-.642.6-.45.922-1.106.963-1.96.012-.206.012-.41 0-.62zm7.143-6.42A11.517 11.517 0 0 0 11.96 1C5.9 1 1 5.925 1 12s4.9 11 10.96 11c6.057 0 10.957-4.925 10.957-11a11.082 11.082 0 0 0-5.41-9.224zm1.758 11.52c-.173 1.616-1.026 2.825-2.457 3.486-1.28.59-2.735.6-3.874.025-1.222-.614-1.892-1.782-2.025-3.524-.047-.597.234-.94.757-.96h.054c.484 0 .783.266.824.773.084 1.05.513 1.79 1.295 2.228.795.45 1.78.442 2.646.002.893-.452 1.41-1.218 1.51-2.264.08-.853-.255-1.573-.974-2.062a4.576 4.576 0 0 0-1.424-.627c-1.396-.388-2.67-.788-3.056-2.5-.236-1.05.02-2.083.743-2.924.79-.92 2.053-1.407 3.553-1.365 1.488.03 2.7.585 3.398 1.564.717 1 .917 2.22.565 3.424-.132.456-.59.7-1.066.6-.453-.098-.718-.466-.632-.962.247-.942.115-1.72-.375-2.225-.562-.578-1.56-.763-2.528-.466-1.01.308-1.53.943-1.4 1.696.115.654.85 1.012 1.943 1.256 1.734.382 3.01.996 3.4 2.844z"/></svg>
+                </div>
+                <div class="w-[52px] h-[52px] bg-white rounded-lg flex items-center justify-center sticker-shadow border border-slate-100 p-2.5 transform rotate-3 hover:scale-110 hover:-translate-y-1 transition-all duration-300" title="cPanel">
+                  <svg viewBox="0 0 24 24" fill="#FF6C2C" xmlns="http://www.w3.org/2000/svg"><path d="M12 0a12 12 0 1 0 12 12A12 12 0 0 0 12 0zm0 21.6a9.6 9.6 0 1 1 9.6-9.6 9.6 9.6 0 0 1-9.6 9.6zm4.8-14.4c-2.4 0-4.8 2.4-4.8 4.8s2.4 4.8 4.8 4.8c1.44 0 2.88-.72 3.84-1.92l-1.92-1.92a2.4 2.4 0 0 1-1.92.96c-1.44 0-2.4-1.2-2.4-2.88s.96-2.88 2.4-2.88a2.4 2.4 0 0 1 1.92.96l1.92-1.92C19.68 7.92 18.24 7.2 16.8 7.2zM7.2 7.2c-2.4 0-4.8 2.4-4.8 4.8s2.4 4.8 4.8 4.8c1.44 0 2.88-.72 3.84-1.92l-1.92-1.92a2.4 2.4 0 0 1-1.92.96c-1.44 0-2.4-1.2-2.4-2.88s.96-2.88 2.4-2.88a2.4 2.4 0 0 1 1.92.96l1.92-1.92C10.08 7.92 8.64 7.2 7.2 7.2z"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- --- SECTION 3: WORK EXPERIENCE --- -->
+        <div class="relative z-10 mb-24 fade-up">
+          <div class="text-center mb-12 relative">
+            <h2 class="font-marker text-[28px] md:text-[32px] tracking-wide inline-block relative z-10 bg-white px-6 py-2 border-2 border-slate-200 transform rotate-[-1deg] drop-shadow-sm text-slate-900">
+              WORK EXPERIENCE
+            </h2>
+          </div>
+
+          <div class="relative max-w-4xl mx-auto">
+             <div class="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-[3px] bg-slate-200 border-l border-dashed border-slate-400 transform md:-translate-x-1/2 z-0"></div>
+
+             <div class="space-y-12 relative z-10">
+                <!-- Exp 1 -->
+                <div class="flex flex-col md:flex-row items-center justify-between w-full md:flex-row-reverse group">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div class="absolute left-[20px] md:left-1/2 w-5 h-5 bg-blue-600 rounded-full border-4 border-white shadow-md transform -translate-x-1/2 mt-5 md:mt-0 z-20 group-hover:scale-125 group-hover:bg-blue-500 transition-all duration-300"></div>
+
+                    <div class="w-full md:w-5/12 pl-12 md:pl-0">
+                       <div class="bg-white p-6 border border-slate-200 drop-shadow-scrapbook relative rotate-[1deg] transition-transform duration-300 group-hover:-translate-y-1">
+                          <div class="scrap-tape -top-3 left-4 w-20"></div>
+                          <div class="font-marker text-[12px] text-blue-600 mb-1.5 tracking-wider">March 2024 – Present</div>
+                          <h3 class="font-marker text-lg leading-tight mb-2 text-slate-900">WordPress Developer</h3>
+                          <div class="font-hand font-semibold text-[13px] uppercase tracking-wide text-slate-500 mb-3 flex items-center gap-1.5">
+                            <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Ross McKinley Accountants Ltd (UK)
+                          </div>
+                          <p class="font-hand text-[14px] text-slate-600 leading-relaxed">
+                            Developing and managing websites for UK-based clients. Building responsive layouts using Elementor Pro, customizing themes, improving website speed, and handling updates/security remotely.
+                          </p>
+                       </div>
+                    </div>
+                </div>
+
+                <!-- Exp 2 -->
+                <div class="flex flex-col md:flex-row items-center justify-between w-full group">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div class="absolute left-[20px] md:left-1/2 w-5 h-5 bg-red-500 rounded-full border-4 border-white shadow-md transform -translate-x-1/2 mt-5 md:mt-0 z-20 group-hover:scale-125 group-hover:bg-red-400 transition-all duration-300"></div>
+
+                    <div class="w-full md:w-5/12 pl-12 md:pl-0">
+                       <div class="bg-white p-6 border border-slate-200 drop-shadow-scrapbook relative rotate-[-1deg] transition-transform duration-300 group-hover:-translate-y-1">
+                          <div class="scrap-tape -top-3 right-4 w-20"></div>
+                          <div class="font-marker text-[12px] text-red-500 mb-1.5 tracking-wider">June 2023 – Feb 2024</div>
+                          <h3 class="font-marker text-lg leading-tight mb-2 text-slate-900">WordPress Dev (Intern)</h3>
+                          <div class="font-hand font-semibold text-[13px] uppercase tracking-wide text-slate-500 mb-3 flex items-center gap-1.5">
+                            <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Odesigning Sol — Islamabad
+                          </div>
+                          <p class="font-hand text-[14px] text-slate-600 leading-relaxed">
+                            Worked on real client websites using Elementor and WordPress themes. Built responsive sections using HTML and CSS, assisted in content updates, and gained hands-on live project experience.
+                          </p>
+                       </div>
+                    </div>
+                </div>
+             </div>
+          </div>
+        </div>
+
+        <!-- --- SECTION 4: PROJECTS PORTFOLIO --- -->
+        <div id="work" class="relative z-10 mb-24 pt-10 fade-up">
+          <div class="text-center mb-10 relative">
+            <h2 class="font-marker text-[36px] md:text-[44px] tracking-wide inline-block relative z-10 text-slate-900">
+              MY WORK
+              <svg class="absolute w-[110%] h-6 -bottom-3 -left-[5%] text-blue-500 opacity-80" viewBox="0 0 400 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 20 Q 100 5, 200 15 T 390 10" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </h2>
+            <p class="font-hand text-[16px] font-medium mt-6 text-slate-600">Below are some of the websites I have worked on:</p>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 mb-10" id="filter-buttons">
+             <button data-category="All" class="filter-btn btn-animate font-marker text-[14px] px-5 py-2 border border-slate-300 transition-all duration-300 bg-slate-900 text-white sticker-shadow rotate-[-1deg] scale-[1.02] z-10 rounded-sm">All</button>
+             <button data-category="Corporate" class="filter-btn btn-animate font-marker text-[14px] px-5 py-2 border border-slate-300 transition-all duration-300 bg-white text-slate-700 hover:bg-slate-50 rotate-[1deg] rounded-sm">Corporate</button>
+             <button data-category="Accounting" class="filter-btn btn-animate font-marker text-[14px] px-5 py-2 border border-slate-300 transition-all duration-300 bg-white text-slate-700 hover:bg-slate-50 rotate-[-1deg] rounded-sm">Accounting</button>
+             <button data-category="Other" class="filter-btn btn-animate font-marker text-[14px] px-5 py-2 border border-slate-300 transition-all duration-300 bg-white text-slate-700 hover:bg-slate-50 rotate-[1deg] rounded-sm">Other</button>
+          </div>
+
+          <div class="bg-dots p-6 sm:p-10 border border-slate-200/60 shadow-inner max-h-[850px] overflow-y-auto custom-scrollbar rounded-xl mb-12 bg-white/40 backdrop-blur-sm">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+              
+              <!-- 1. Tyrese Gham -->
+              <div data-category="Other" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[-1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 right-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://thetyresegham.co.uk/?w=600" alt="The Tyrese Gham" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://thetyresegham.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">The Tyrese Gham</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Modern website layout & complete digital presence.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Layout</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Modern</span>
+                </div>
+              </div>
+
+              <!-- 2. FA Accountants -->
+              <div data-category="Accounting" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 left-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://faaccountants.com/?w=600" alt="FA Accountants" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://faaccountants.com/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">FA Accountants</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Professional, clean accounting firm website.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Financial</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Performance</span>
+                </div>
+              </div>
+
+              <!-- 3. FAAL -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[-1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 right-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://faal.co.uk/?w=600" alt="FAAL" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://faal.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">FAAL</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Corporate services & solutions portal.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Corporate</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Business</span>
+                </div>
+              </div>
+
+              <!-- 4. Pacific Horizon -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 left-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://pacifichorizon.ae/?w=600" alt="Pacific Horizon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://pacifichorizon.ae/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Pacific Horizon</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">UAE based corporate business integration & booking.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Corporate</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Booking</span>
+                </div>
+              </div>
+
+              <!-- 5. Estate Links Ltd -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[-1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 right-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://estatelinksltd.com/?w=600" alt="Estate Links Ltd" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://estatelinksltd.com/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Estate Links Ltd</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Clear structure for real estate services and listings.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Real Estate</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Listings</span>
+                </div>
+              </div>
+
+              <!-- 6. Fiscal Focus -->
+              <div data-category="Accounting" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 left-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/http://fiscalfocus.aqftrading.co.uk/?w=600" alt="Fiscal Focus" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="http://fiscalfocus.aqftrading.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Fiscal Focus</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Accounting-focused website with strong content hierarchy.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Accounting</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Clean UI</span>
+                </div>
+              </div>
+              
+              <!-- 7. Global Link Consultants -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[-1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 right-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://globallinkconsultants.uk/?w=600" alt="Global Link" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://globallinkconsultants.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Global Link</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Corporate consulting website with structured branding.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Consulting</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Branding</span>
+                </div>
+              </div>
+
+              <!-- 8. AQF Trading -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 left-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://www.aqftrading.co.uk/?w=600" alt="AQF Trading" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://www.aqftrading.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">AQF Trading</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Business website with modern layout and SEO-friendly structure.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Business</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#SEO</span>
+                </div>
+              </div>
+
+              <!-- 9. Nexus Mansfield -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[-1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 right-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://nexusmansfield.com/?w=600" alt="Nexus Mansfield" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://nexusmansfield.com/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Nexus Mansfield</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Dynamic business portal and service display.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Business</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Corporate</span>
+                </div>
+              </div>
+              
+              <!-- 10. Ayurah Wellness -->
+              <div data-category="Other" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 left-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://ayuraholisticwellness.co.uk/?w=600" alt="Ayurah Wellness" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://ayuraholisticwellness.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Ayurah Wellness</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Wellness-focused design. Soft, engaging UI/UX.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Wellness</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#UI/UX</span>
+                </div>
+              </div>
+
+              <!-- 11. MedTax Advisors -->
+              <div data-category="Accounting" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[-1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 right-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://medtaxadvisors.co.uk/?w=600" alt="MedTax Advisors" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://medtaxadvisors.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">MedTax Advisors</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Niche accounting & tax advisory platform.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Niche</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Advisory</span>
+                </div>
+              </div>
+
+              <!-- 12. Cubeline London -->
+              <div data-category="Corporate" class="project-card bg-white p-4 pb-5 border border-slate-200 drop-shadow-scrapbook rotate-[1deg] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:z-20 group rounded-sm">
+                <div class="scrap-tape -top-3 left-4 w-20"></div>
+                <div class="aspect-video bg-slate-100 mb-4 relative overflow-hidden border border-slate-100 block rounded-sm">
+                  <img src="https://s0.wordpress.com/mshots/v1/https://cubelinelondonltd.co.uk/?w=600" alt="Cubeline London" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                  <div class="absolute inset-0 bg-slate-900/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                    <a href="https://cubelinelondonltd.co.uk/" target="_blank" rel="noreferrer" class="btn-animate text-white font-marker tracking-widest border border-white/80 px-5 py-2 hover:bg-white hover:text-slate-900 transition-colors rounded-sm text-[13px]">VIEW SITE</a>
+                  </div>
+                  <div class="absolute top-2 right-2 bg-green-600 text-white font-marker text-[10px] px-2 py-0.5 sticker-shadow rounded-sm">Live</div>
+                </div>
+                <h3 class="font-marker text-[16px] leading-tight mb-2 text-slate-900">Cubeline London</h3>
+                <p class="font-hand text-[13px] text-slate-600 mb-4 min-h-[40px] leading-relaxed">Clean corporate website. Highly responsive & fast.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Corporate</span>
+                  <span class="font-hand font-medium text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded-sm border border-slate-200/50">#Fast</span>
+                </div>
+              </div>
+
+            </div>
+            
+            <div id="no-projects" class="hidden text-center font-marker text-xl text-slate-400 py-10">No projects in this category yet!</div>
+          </div>
+
+          <!-- My Role Box -->
+          <div class="max-w-3xl mx-auto bg-blue-50/60 p-8 border border-blue-200 border-dashed rounded-md transform rotate-[-1deg] sticker-shadow relative transition-transform duration-500 hover:rotate-0">
+             <div class="scrap-tape -top-3 right-10 rotate-[4deg] !bg-[#c0dff0] !border-[#a1c6de]"></div>
+             <h3 class="font-marker text-xl text-blue-900 mb-5 flex items-center gap-2">
+                <i data-lucide="clipboard-check" class="w-5 h-5 text-blue-700"></i> My Role in These Projects:
+             </h3>
+             <ul class="grid sm:grid-cols-2 gap-4 font-hand text-[14px] text-slate-800">
+                <li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Designed and developed layouts using Elementor Pro</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Ensured full responsiveness across all devices</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Applied SEO-friendly structural best practices</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Integrated core features like forms, maps, and chats</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Improved overall performance and page loading speed</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i> Maintained strict consistency with client branding</li>
+             </ul>
+          </div>
+        </div>
+
+        <!-- --- SECTION 5: WHY ME & CTA --- -->
+        <div id="contact" class="relative z-10 flex flex-col md:flex-row gap-10 mt-16 mb-24 fade-up">
+          
+          <!-- Why Work With Me Checklist -->
+          <div class="md:w-1/2 bg-[#f9f4ec] p-8 torn-bottom drop-shadow-scrapbook rotate-[1deg] border border-[#e5dfd5] transition-transform duration-500 hover:rotate-0">
+            <div class="scrap-tape -top-4 left-1/2 -translate-x-1/2 rotate-[1deg]"></div>
+            <h2 class="font-marker text-2xl mb-6 text-amber-800 flex items-center gap-2 border-b border-amber-200 pb-3">
+               <i data-lucide="star" class="w-5 h-5 text-amber-600"></i> Why Work With Me?
+            </h2>
+            <ul class="font-hand text-[15px] space-y-4 text-slate-800">
+                <li class="flex items-start gap-3 leading-tight">
+                  <div class="bg-green-100 p-1 rounded-full shrink-0"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div>
+                  <span class="pt-0.5">Practical experience with real client projects</span>
+                </li>
+                <li class="flex items-start gap-3 leading-tight">
+                  <div class="bg-green-100 p-1 rounded-full shrink-0"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div>
+                  <span class="pt-0.5">Focus on clean, simple, and professional design</span>
+                </li>
+                <li class="flex items-start gap-3 leading-tight">
+                  <div class="bg-green-100 p-1 rounded-full shrink-0"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div>
+                  <span class="pt-0.5">Strong attention to performance and speed</span>
+                </li>
+                <li class="flex items-start gap-3 leading-tight">
+                  <div class="bg-green-100 p-1 rounded-full shrink-0"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div>
+                  <span class="pt-0.5">Experience working with international clients</span>
+                </li>
+                <li class="flex items-start gap-3 leading-tight">
+                  <div class="bg-green-100 p-1 rounded-full shrink-0"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div>
+                  <span class="pt-0.5">Reliable communication and support</span>
+                </li>
+                <li class="flex items-start gap-3 leading-tight">
+                  <div class="bg-green-100 p-1 rounded-full shrink-0"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div>
+                  <span class="pt-0.5">Ability to understand business requirements clearly</span>
+                </li>
+            </ul>
+          </div>
+
+          <!-- CTA Area with WhatsApp -->
+          <div class="md:w-1/2 flex flex-col items-center justify-center text-center p-8">
+            <h2 class="font-marker text-3xl md:text-4xl mb-4 leading-tight text-slate-900">Let's Work <br/> <span class="text-blue-600">Together!</span></h2>
+            <p class="font-hand text-[15px] text-slate-600 mb-8 max-w-sm">
+              If you’re looking for a reliable WordPress developer to build or improve your website, feel free to get in touch.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 w-full justify-center items-center">
+              <a href="https://wa.me/923483535923" target="_blank" rel="noreferrer" class="btn-animate bg-[#25D366] text-white font-marker text-[14px] px-6 py-3.5 rotate-[-1deg] sticker-shadow border border-[#20ba59] flex items-center justify-center gap-2 w-full sm:w-auto rounded-sm">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WHATSAPP ME
+              </a>
+              <a href="mailto:zulfiqarali99.dev@gmail.com" class="btn-animate bg-red-500 hover:bg-red-600 text-white font-marker text-[14px] px-6 py-3.5 rotate-[1deg] sticker-shadow border border-red-600 flex items-center justify-center w-full sm:w-auto rounded-sm">
+                EMAIL ME
+              </a>
+            </div>
+            
+            <!-- Social Links -->
+            <div class="flex gap-4 font-marker text-[12px] mt-8 justify-center flex-wrap">
+               <a href="https://www.behance.net/zulfiqar99" target="_blank" rel="noreferrer" class="text-blue-600 hover:text-blue-800 flex items-center gap-1.5 transition-colors">
+                 BEHANCE <i data-lucide="external-link" class="w-3 h-3"></i>
+               </a>
+               <span class="text-slate-300">•</span>
+               <a href="https://www.linkedin.com/in/zulfiqarali99/" target="_blank" rel="noreferrer" class="text-blue-800 hover:text-blue-900 flex items-center gap-1.5 transition-colors">
+                 LINKEDIN <i data-lucide="external-link" class="w-3 h-3"></i>
+               </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- --- SECTION 6: NETLIFY CONTACT FORM --- -->
+        <div class="relative z-10 flex justify-center mb-10 fade-up">
+            <div class="bg-[#fffdf7] border border-[#e5dfd5] p-8 pt-12 torn-bottom drop-shadow-scrapbook relative w-full max-w-lg transition-transform duration-500 hover:-translate-y-1">
+               <div class="scrap-tape -top-3 left-1/2 -translate-x-1/2"></div>
+               <div class="absolute top-4 left-6 flex gap-2">
+                 <div class="w-3 h-3 rounded-full bg-slate-700 shadow-inner"></div>
+                 <div class="w-3 h-3 rounded-full bg-slate-700 shadow-inner"></div>
+                 <div class="w-3 h-3 rounded-full bg-slate-700 shadow-inner"></div>
+               </div>
+               
+               <h3 class="font-marker text-2xl mb-6 text-center text-slate-900">Drop a Quick Note!</h3>
+               
+               <!-- Netlify AJAX Form -->
+               <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-6 font-hand text-[15px]">
+                 <!-- Required Hidden Inputs for Netlify -->
+                 <input type="hidden" name="form-name" value="contact" />
+                 <p class="hidden">
+                    <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
+                 </p>
+
+                 <div class="relative">
+                   <label class="block text-slate-600 mb-1 font-semibold text-[13px] uppercase tracking-wider">Name</label>
+                   <input type="text" name="name" required class="form-input-styled w-full bg-transparent outline-none pt-2 pb-1.5 font-sans text-slate-800" placeholder="John Doe" />
+                 </div>
+                 <div class="relative">
+                   <label class="block text-slate-600 mb-1 font-semibold text-[13px] uppercase tracking-wider">Email</label>
+                   <input type="email" name="email" required class="form-input-styled w-full bg-transparent outline-none pt-2 pb-1.5 font-sans text-slate-800" placeholder="john@example.com" />
+                 </div>
+                 <div class="relative">
+                   <label class="block text-slate-600 mb-1 font-semibold text-[13px] uppercase tracking-wider">Message</label>
+                   <textarea rows="3" name="message" required class="form-input-styled w-full bg-transparent outline-none pt-2 pb-1.5 font-sans text-slate-800 resize-none" placeholder="Tell me about your project..."></textarea>
+                 </div>
+                 
+                 <button type="submit" id="submitBtn" class="btn-animate mt-8 bg-slate-900 hover:bg-slate-800 text-white font-marker px-6 py-3.5 rotate-[1deg] hover:rotate-0 flex items-center gap-2 sticker-shadow w-full justify-center text-[15px] disabled:opacity-70 disabled:cursor-not-allowed rounded-sm">
+                   <span>SEND MESSAGE</span> <i data-lucide="send" class="w-[18px] h-[18px]"></i>
+                 </button>
+               </form>
+
+               <!-- Success Message Animation (Hidden initially) -->
+               <div id="successMessage" class="hidden flex-col items-center justify-center py-8 space-y-3 text-center opacity-0 transition-opacity duration-500">
+                   <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-3 sticker-shadow transform rotate-[5deg] scale-0 animate-[popIn_0.5s_ease-out_forwards]">
+                       <i data-lucide="check" class="w-8 h-8 text-green-600"></i>
+                   </div>
+                   <h4 class="font-marker text-2xl text-green-700">Sent Successfully!</h4>
+                   <p class="font-hand font-medium text-slate-600 text-[15px]">Thanks for reaching out. I'll get back to you soon!</p>
+                   <button id="resetFormBtn" class="mt-5 text-blue-600 font-marker text-[12px] underline underline-offset-4 hover:text-blue-800 transition-colors">
+                      Send another message
+                   </button>
+               </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Torn Black Bottom Border -->
+    <div class="absolute bottom-0 left-0 w-full h-16 bg-slate-900 torn-edge-rough z-50 flex items-center justify-center">
+        <p class="text-white/50 font-marker text-[11px] tracking-[0.2em] mt-4">ZULFIQAR ALI • WORDPRESS DEV • ISLAMABAD</p>
+    </div>
+
+    <style>
+        /* Extra keyframes for success popup animation */
+        @keyframes popIn {
+            0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+            80% { transform: scale(1.1) rotate(8deg); opacity: 1; }
+            100% { transform: scale(1) rotate(5deg); opacity: 1; }
+        }
+    </style>
+
+    <!-- Script for Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // --- 1. Fade-In Scroll Animation ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // --- 2. Filtering Logic ---
+        const buttons = document.querySelectorAll('.filter-btn');
+        const projects = document.querySelectorAll('.project-card');
+        const noProjectsMsg = document.getElementById('no-projects');
+
+        const activeClasses = ['bg-slate-900', 'text-white', 'sticker-shadow', 'scale-[1.02]', 'z-10'];
+        const inactiveClasses = ['bg-white', 'text-slate-700', 'hover:bg-slate-50'];
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.getAttribute('data-category');
+
+                // Reset buttons
+                buttons.forEach(b => {
+                    b.classList.remove(...activeClasses);
+                    b.classList.add(...inactiveClasses);
+                });
+
+                // Set active
+                btn.classList.remove(...inactiveClasses);
+                btn.classList.add(...activeClasses);
+
+                // Filter logic
+                let visibleCount = 0;
+                projects.forEach(project => {
+                    const projectCategory = project.getAttribute('data-category');
+                    if (category === 'All' || projectCategory === category) {
+                        project.style.display = 'block';
+                        setTimeout(() => project.style.opacity = '1', 50);
+                        visibleCount++;
+                    } else {
+                        project.style.opacity = '0';
+                        setTimeout(() => project.style.display = 'none', 300);
+                    }
+                });
+
+                if (visibleCount === 0) {
+                    setTimeout(() => noProjectsMsg.classList.remove('hidden'), 300);
+                } else {
+                    noProjectsMsg.classList.add('hidden');
+                }
+            });
+        });
+
+        // --- 3. Netlify AJAX Form Submission ---
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        const resetFormBtn = document.getElementById('resetFormBtn');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+            
+            // Loading State
+            const originalBtnContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span>SENDING...</span> <i data-lucide="loader-2" class="w-[18px] h-[18px] animate-spin"></i>';
+            submitBtn.disabled = true;
+            lucide.createIcons();
+
+            const formData = new FormData(contactForm);
+
+            try {
+                let currentUrl = window.location.href;
+                
+                // Workaround for blob/sandbox preview environments to show the success animation safely
+                if (currentUrl.startsWith('blob:')) {
+                    await new Promise(resolve => setTimeout(resolve, 1200));
+                } else {
+                    // Post directly to the current URL for Netlify handling
+                    const response = await fetch(currentUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams(formData).toString()
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok.');
+                    }
+                }
+
+                // Smooth Transition to Success State
+                contactForm.style.opacity = '0';
+                setTimeout(() => {
+                    contactForm.classList.add('hidden');
+                    successMessage.classList.remove('hidden');
+                    successMessage.classList.add('flex');
+                    setTimeout(() => successMessage.style.opacity = '1', 50);
+                }, 300);
+
+            } catch (error) {
+                alert('Oops! There was a problem submitting your form. Please try reaching out via WhatsApp or Email directly.');
+                console.error(error);
+            } finally {
+                // Restore button state in background
+                submitBtn.innerHTML = originalBtnContent;
+                submitBtn.disabled = false;
+                lucide.createIcons();
+            }
+        });
+
+        // Reset Form Logic
+        resetFormBtn.addEventListener('click', () => {
+            successMessage.style.opacity = '0';
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+                successMessage.classList.remove('flex');
+                
+                contactForm.reset();
+                contactForm.classList.remove('hidden');
+                setTimeout(() => contactForm.style.opacity = '1', 50);
+            }, 300);
+        });
+
+    </script>
+</body>
+</html>
